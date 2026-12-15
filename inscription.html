@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscrire mon activité - DAKELEMA.COM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="accueil.html" class="brand-link">
+                <img src="c:\Users\Eugène Monemou\Downloads\Logo éducatif technologique Dakelema.png" alt="c:\Users\Eugène Monemou\Downloads\Logo éducatif technologique Dakelema.png" class="nav-logo">
+                <span class="brand-text">DAKELEMA<span>.COM</span></span>
+            </a>
+            <nav>
+                <a href="accueil.html">← Retour à l'accueil</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="form-card">
+            <h2>📋 Inscrire mon activité sur DAKELEMA.COM</h2>
+            <p class="form-desc">Remplissez ce formulaire pour référencer votre entreprise, école ou boutique et recevoir vos premiers clients.</p>
+
+            <form onsubmit="envoyerInscription(event)">
+                <div class="form-group">
+                    <label>Nom de l'entreprise / École / Boutique *</label>
+                    <input type="text" id="nomEntreprise" placeholder="Ex: Pharmacie Centrale de Kindia" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Catégorie d'activité *</label>
+                    <select id="categorie" required>
+                        <option value="">-- Choisissez une catégorie --</option>
+                        <option value="Éducation & Formation">Éducation & Formation</option>
+                        <option value="Santé & Pharmacie">Santé & Pharmacie</option>
+                        <option value="Commerce & Boutique">Commerce & Boutique</option>
+                        <option value="Emploi & Services">Emploi & Services</option>
+                        <option value="Restaurant & Hôtel">Restaurant & Hôtel</option>
+                        <option value="Autre activité">Autre activité</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Ville et Quartier *</label>
+                    <input type="text" id="ville" placeholder="Ex: Kindia - Quartier Manquepas" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Numéro de téléphone / WhatsApp du contact *</label>
+                    <input type="tel" id="telephone" placeholder="Ex: 620 00 00 00" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description courte de vos services *</label>
+                    <textarea id="description" rows="3" placeholder="Ex: Vente de produits, horaires d'ouverture, spécialités..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">💬 Envoyer ma demande sur WhatsApp</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 <strong>DAKELEMA.COM</strong> — Service Commercial | WhatsApp : +224 612 91 87 65</p>
+    </footer>
+
+    <script>
+        function envoyerInscription(event) {
+            event.preventDefault();
+
+            const nom = document.getElementById('nomEntreprise').value.trim();
+            const cat = document.getElementById('categorie').value;
+            const ville = document.getElementById('ville').value.trim();
+            const tel = document.getElementById('telephone').value.trim();
+            const desc = document.getElementById('description').value.trim();
+
+            const message = `*NOUVELLE INSCRIPTION DAKELEMA.COM*%0A%0A` +
+                            `🏢 *Entreprise :* ${encodeURIComponent(nom)}%0A` +
+                            `📂 *Catégorie :* ${encodeURIComponent(cat)}%0A` +
+                            `📍 *Lieu :* ${encodeURIComponent(ville)}%0A` +
+                            `📞 *Contact :* ${encodeURIComponent(tel)}%0A` +
+                            `📝 *Description :* ${encodeURIComponent(desc)}`;
+
+            const waBase = 'https://' + 'wa.me/224612918765?text=';
+            window.open(waBase + message, '_blank');
+        }
+    </script>
+
+</body>
+</html>

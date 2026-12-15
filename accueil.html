@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAKELEMA.COM - Recherche & Annuaire</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="accueil.html" class="brand-link">
+                <img src="c:\Users\Eugène Monemou\Downloads\Logo éducatif technologique Dakelema.png" alt="c:\Users\Eugène Monemou\Downloads\Logo éducatif technologique Dakelema.png" class="nav-logo">
+                <span class="brand-text">DAKELEMA<span>.COM</span></span>
+            </a>
+            <nav>
+                <a href="accueil.html" class="active">Accueil</a>
+                <a href="#annuaire">Annuaire</a>
+                <a href="inscription.html" class="btn-nav-cta">+ Inscrire mon activité</a>
+                <a href="index.html" class="btn-exit">Bienvenue</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="search-section">
+            <h1>DAKELEMA<span>.COM</span></h1>
+            <p class="tagline">Explorez le Web et les services locaux en un seul clic</p>
+
+            <div class="search-tabs">
+                <button type="button" class="tab active" onclick="setMode('web', this)">🌐 Tout le Web</button>
+                <button type="button" class="tab" onclick="setMode('news', this)">📰 Actualités</button>
+                <button type="button" class="tab" onclick="setMode('images', this)">🖼️ Images</button>
+                <button type="button" class="tab" onclick="setMode('videos', this)">🎬 Vidéos</button>
+            </div>
+
+            <form onsubmit="lancerRecherche(event)" class="search-box">
+                <input type="text" id="searchInput" placeholder="Tapez votre recherche sur DAKELEMA.COM..." required>
+                <button type="submit">Rechercher</button>
+            </form>
+        </section>
+
+        <section id="pub" class="ad-banner">
+            <span class="ad-badge">ESPACE SPONSORISÉ</span>
+            <div class="ad-content">
+                <h3>🚀 Développez votre visibilité sur DAKELEMA.COM !</h3>
+                <p>Entreprises, écoles, boutiques et services : inscrivez votre activité pour attirer plus de clients.</p>
+            </div>
+            <div class="ad-actions">
+                <a href="inscription.html" class="btn-ad">📝 Inscrire mon entreprise</a>
+                <button type="button" onclick="ouvrirWhatsApp()" class="btn-wa" style="border:none; cursor:pointer;">💬 WhatsApp</button>
+            </div>
+        </section>
+
+        <section id="annuaire" class="directory-section">
+            <div class="section-header">
+                <h2>📌 Annuaire & Ressources Rapides</h2>
+                <input type="text" id="filterInput" onkeyup="filtrerAnnuaire()" placeholder="Filtrer (ex: Emploi, École, Santé...)">
+            </div>
+
+            <div class="grid" id="directoryGrid">
+                <div class="card">
+                    <span class="tag">Éducation</span>
+                    <h4>Bourses & Concours Nationaux</h4>
+                    <p>Accédez aux dernières annonces universitaires, orientations et résultats d'examens.</p>
+                    <button onclick="rechercheDirecte('Bourses études et concours Guinée')">Consulter →</button>
+                </div>
+
+                <div class="card">
+                    <span class="tag">Emploi</span>
+                    <h4>Offres d'Emploi & Stages</h4>
+                    <p>Consultez les recrutements en cours à Kindia, Conakry et dans toute la Guinée.</p>
+                    <button onclick="rechercheDirecte('Offres emploi Guinée Conakry Kindia')">Consulter →</button>
+                </div>
+
+                <div class="card">
+                    <span class="tag">Santé</span>
+                    <h4>Pharmacies & Services Médicaux</h4>
+                    <p>Trouvez rapidement les pharmacies de garde et centres de santé utiles.</p>
+                    <button onclick="rechercheDirecte('Pharmacies de garde Guinée')">Consulter →</button>
+                </div>
+
+                <div class="card">
+                    <span class="tag">Business</span>
+                    <h4>Actualités Économiques</h4>
+                    <p>Suivez l'actualité des affaires, de l'agriculture et de l'entrepreneuriat.</p>
+                    <button onclick="rechercheDirecte('Actualités économie Guinée')">Consulter →</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 <strong>DAKELEMA.COM</strong> — Tous droits réservés | Service Client WhatsApp : <a href="#" onclick="ouvrirWhatsApp(); return false;">+224 612 91 87 65</a></p>
+    </footer>
+
+    <script>
+        let searchMode = 'web';
+
+        function setMode(mode, element) {
+            searchMode = mode;
+            document.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function lancerRecherche(event) {
+            event.preventDefault();
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) return;
+
+            const domaine = ['www', 'google', 'com'].join('.');
+            let url = 'https://' + domaine + '/search?q=' + encodeURIComponent(query);
+            
+            if (searchMode === 'news') url += '&tbm=nws';
+            if (searchMode === 'images') url += '&tbm=isch';
+            if (searchMode === 'videos') url += '&tbm=vid';
+
+            window.open(url, '_blank');
+        }
+
+        function rechercheDirecte(motCle) {
+            const domaine = ['www', 'google', 'com'].join('.');
+            window.open('https://' + domaine + '/search?q=' + encodeURIComponent(motCle), '_blank');
+        }
+
+        function ouvrirWhatsApp() {
+            const wa = ['wa', 'me'].join('.');
+            const msg = encodeURIComponent('Bonjour DAKELEMA.COM, je souhaite avoir des informations sur vos services.');
+            window.open('https://' + wa + '/224612918765?text=' + msg, '_blank');
+        }
+
+        function filtrerAnnuaire() {
+            const input = document.getElementById('filterInput').value.toLowerCase();
+            const cards = document.querySelectorAll('#directoryGrid .card');
+            
+            cards.forEach(card => {
+                const texte = card.innerText.toLowerCase();
+                card.style.display = texte.includes(input) ? 'flex' : 'none';
+            });
+        }
+    </script>
+
+</body>
+</
+html>
